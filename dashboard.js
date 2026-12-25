@@ -3,7 +3,9 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const grid = $("#grid-container");
+  const addGroupCard = $("#add-group-card");
   const defaultCategories = ["Work", "Development", "Learning", "Design", "Tools", "Personal", "Finance", "Read later"];
+  const BUILT_IN_GROUPS = [...defaultCategories];
   const RESERVED_GROUP = "all bookmarks"; // Legacy filter name; never a real group.
   const ACCENTS = ["emerald", "gold", "cyan", "violet", "crimson"];
   // Where a clicked site opens: a new browser tab (the original behaviour) or this tab.
@@ -15,6 +17,7 @@
     duckduckgo: ["DuckDuckGo", "https://duckduckgo.com/?q="],
     brave: ["Brave Search", "https://search.brave.com/search?q="]
   };
+  const CUSTOM_GROUP_LIMIT = 100;
   const DENSITIES = ["comfortable", "compact"];
   const GROUP_COLUMNS = ["auto", "1", "2", "3", "4", "5", "6"];
   const QUOTE_MODES = ["off", "newtab", "5min", "10min", "30min", "hour", "day"];
@@ -32,7 +35,8 @@
   // Until saved data has been read once, the page holds defaults; writing them would wipe the library.
   let storageLoaded = false;
   let storageRetries = 0;
-  // Empty groups normally stay hidden, but one the user is working with must not vanish.
+  // Built-in groups stay out of sight while empty, but one the user is working with must not
+  // vanish. Groups the user made (customCategories) always show, even when empty.
   const revealedGroups = new Set();
   let searchIndex = new Map();
 
@@ -522,9 +526,26 @@
 
   // --- Groups and ordering ---
   function refreshCategories() { categories = [...defaultCategories, ...(state.customCategories || [])]; }
-  function groupNameTaken(name) {
+  // Why a group cannot take this name, or "" if it can.
+  function groupNameProblem(name) {
     const key = name.toLowerCase();
-    return key === RESERVED_GROUP || categories.some(c => c.toLowerCase() === key);
+    if (key === RESERVED_GROUP) return "That name is reserved. Choose another.";
+    const existing = categories.find(c => c.toLowerCase() === key);
+    if (!existing) return "";
+    if (state.hiddenCategories.includes(existing)) return `“${existing}” already exists but is hidden. Show it in Settings › Groups.`;
+    return unusedBuiltIn(existing) ? "" : `“${existing}” already exists. Choose another name.`;
+  }
+  // An empty built-in group is not on screen, so to the user its name is free.
+  function unusedBuiltIn(name) {
+    return defaultCategories.includes(name) && !revealedGroups.has(name) &&
+      state.bookmarks.length > 0 && !state.bookmarks.some(b => b.category === name);
+  }
+  // Drops the unused built-in group whose name the user is taking for a group of their own.
+  function releaseBuiltIn(name) {
+    const index = defaultCategories.findIndex(c => c.toLowerCase() === name.toLowerCase());
+    if (index < 0) return;
+    const [released] = defaultCategories.splice(index, 1);
+    state.groupOrder = state.groupOrder.filter(c => c !== released);
   }
   function orderedGroupNames() {
     const ordered = [...new Set((state.groupOrder || []).filter(c => categories.includes(c)))];
@@ -689,7 +710,7 @@
     let snap = null;
     try { snap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "null"); } catch {}
     if (!snap || snap.v !== SNAPSHOT_VERSION || typeof snap.grid !== "string") return;
-    grid.innerHTML = snapshotGridHtml = snap.grid;
+    setGridHtml(snapshotGridHtml = snap.grid);
     if (typeof snap.frequent === "string" && snap.frequent) {
       const row = $("#frequent-row");
       row.innerHTML = snapshotFrequentHtml = snap.frequent;
@@ -724,9 +745,14 @@
       const safeName = escapeHtml(name);
       const classes = ["launch-collection"];
       if (!items.length) classes.push("is-empty-group");
-      if (showAllGroups || revealedGroups.has(name)) classes.push("is-revealed");
+      if (showAllGroups || revealedGroups.has(name) || state.customCategories.includes(name)) classes.push("is-revealed");
       return `<section class="${classes.join(" ")}" data-group-name="${safeName}"><div class="collection-heading" draggable="${canDrag}"><h3>${safeName}<span>${items.length}</span></h3><button type="button" class="collection-manage quiet-icon" aria-label="Manage ${safeName}" title="Group options">•••</button></div><div class="bookmark-grid">${items.map(item => tileHtml(item, canDrag)).join("")}<button type="button" class="add-bookmark-tile" aria-label="Add site to ${safeName}" title="Add site to ${safeName}"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tile-name">Add site</span></button></div></section>`;
     }).join("");
+  }
+  // "Add group" is a single node that always follows the last group.
+  function setGridHtml(html) {
+    grid.innerHTML = html;
+    grid.append(addGroupCard);
   }
   function renderGrid() {
     closeMenu();
@@ -739,7 +765,7 @@
     const keep = snapshotGridHtml !== null && html === snapshotGridHtml;
     snapshotGridHtml = null;
     if (keep) dropFailedIcons(grid);
-    else grid.innerHTML = html;
+    else setGridHtml(html);
     applySearch();
     renderFrequent();
     if ($("#settings-modal").open) renderManageCategories();
@@ -1004,24 +1030,35 @@
     box.innerHTML = orderedGroupNames().map(c => `<div class="manage-category-row"><span class="manage-category-name">${escapeHtml(c)}</span><label class="hidden-group-toggle" title="Hide this group and its sites from the launchpad"><input type="checkbox" data-hidden-category="${escapeHtml(c)}" ${hiddenSet.has(c) ? "checked" : ""}>Hide</label><button type="button" data-rename="${escapeHtml(c)}">Rename</button><button type="button" data-delete="${escapeHtml(c)}">Delete</button></div>`).join("");
   }
   async function createCategory() {
-    const name = await ask({ title: "New group", input: "", placeholder: "Group name", okLabel: "Create" });
-    if (!name) return;
-    const clean = name.slice(0, 40);
-    if (groupNameTaken(clean)) { showToast("Group already exists"); return; }
-    state.customCategories.push(clean);
-    revealedGroups.add(clean);
+    if (state.customCategories.length >= CUSTOM_GROUP_LIMIT) { showToast(`You can have up to ${CUSTOM_GROUP_LIMIT} groups of your own. Delete one first.`); return; }
+    let name = "";
+    let problem = "";
+    do {
+      name = await ask({ title: "Add group", message: problem, input: name, placeholder: "Group name", okLabel: "Add" });
+      if (!name) return;
+      problem = groupNameProblem(name);
+    } while (problem);
+    releaseBuiltIn(name);
+    state.customCategories.push(name);
     renderAll();
     void persist();
-    grid.querySelector(`[data-group-name="${CSS.escape(clean)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const section = grid.querySelector(`[data-group-name="${CSS.escape(name)}"]`);
+    section?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    section?.querySelector(".add-bookmark-tile").focus({ preventScroll: true });
   }
   async function renameCategory(name) {
-    const next = await ask({ title: "Rename group", input: name, okLabel: "Rename" });
-    if (!next) return;
-    const clean = next.slice(0, 40);
-    if (clean === name) return;
-    if (clean.toLowerCase() !== name.toLowerCase() && groupNameTaken(clean)) { showToast("Group already exists"); return; }
+    let clean = name;
+    let problem = "";
+    do {
+      clean = await ask({ title: "Rename group", message: problem, input: clean, okLabel: "Rename" });
+      if (!clean || clean === name) return;
+      problem = clean.toLowerCase() === name.toLowerCase() ? "" : groupNameProblem(clean);
+    } while (problem);
+    if (clean.toLowerCase() !== name.toLowerCase()) releaseBuiltIn(clean);
     const idx = defaultCategories.indexOf(name);
-    if (idx >= 0) defaultCategories[idx] = clean;
+    // A renamed built-in group is the user's own from now on.
+    if (idx >= 0 && state.customCategories.length >= CUSTOM_GROUP_LIMIT) defaultCategories[idx] = clean;
+    else if (idx >= 0) { defaultCategories.splice(idx, 1); state.customCategories.push(clean); }
     else state.customCategories = state.customCategories.map(c => c === name ? clean : c);
     state.groupOrder = (state.groupOrder || []).map(c => c === name ? clean : c);
     state.hiddenCategories = (state.hiddenCategories || []).map(c => c === name ? clean : c);
@@ -1384,7 +1421,11 @@
       const cleanGroupName = value => typeof value === "string" ? value.trim().slice(0, 40) : "";
       const findGroup = name => categories.find(group => group.toLowerCase() === name.toLowerCase());
       const candidateNames = [];
-      if (data && data.preferences && Array.isArray(data.preferences.groupOrder)) candidateNames.push(...data.preferences.groupOrder);
+      if (data && data.preferences && Array.isArray(data.preferences.groupOrder)) {
+        // Built-in groups the user never filled are not theirs to add; ones with sites come in below.
+        const builtIn = Array.isArray(data.preferences.categoryNames) ? data.preferences.categoryNames.filter(name => BUILT_IN_GROUPS.includes(name)) : [];
+        candidateNames.push(...data.preferences.groupOrder.filter(name => !builtIn.includes(name)));
+      }
       if (data && data.preferences && Array.isArray(data.preferences.customCategories)) candidateNames.push(...data.preferences.customCategories);
       for (const item of incoming) {
         if (item && typeof item.category === "string") candidateNames.push(item.category);
@@ -2755,6 +2796,7 @@
     $("#settings-btn").addEventListener("click", openSettings);
     $("#add-site-btn").addEventListener("click", () => openBookmarkModal());
     $("#add-category-btn").addEventListener("click", createCategory);
+    addGroupCard.addEventListener("click", createCategory);
     $("#theme-btn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyPreferences(); void persist(); });
     $("#search-input").addEventListener("input", applySearch);
 
@@ -2833,8 +2875,8 @@
     window.addEventListener("online", () => { void fetchWeather(); });
     const refreshBtn = $("#weather-refresh-btn");
     refreshBtn.addEventListener("click", () => {
-      refreshBtn.textContent = "…";
-      void fetchWeather(true).finally(() => { refreshBtn.textContent = "↻"; });
+      refreshBtn.classList.add("is-busy");
+      void fetchWeather(true).finally(() => refreshBtn.classList.remove("is-busy"));
     });
     $("#weather-unit-toggle").addEventListener("click", () => { toggleWeatherUnit().catch(err => noteNetworkIssue("weather unit", err)); });
 
@@ -3038,19 +3080,73 @@
   const WEATHER_UNIT_KEY = "sutra_weather_unit";
   const WEATHER_CACHE_TTL = 30 * 60 * 1000; // 30 minutes cache
   const WEATHER_TIMEOUT_MS = 7000;
+  // Icons copied unchanged from Lucide (https://lucide.dev), as are the folder-plus, refresh-cw
+  // and heart icons in dashboard.html.
+  //
+  // ISC License
+  //
+  // Copyright (c) 2026 Lucide Icons and Contributors
+  //
+  // Permission to use, copy, modify, and/or distribute this software for any
+  // purpose with or without fee is hereby granted, provided that the above
+  // copyright notice and this permission notice appear in all copies.
+  //
+  // THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  // WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  // MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  // ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  // WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  // ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  //
+  // The sun, moon and cloud icons come from Feather, under the MIT License:
+  // Copyright (c) 2013-present Cole Bemis
+  //
+  // Permission is hereby granted, free of charge, to any person obtaining a copy
+  // of this software and associated documentation files (the "Software"), to deal
+  // in the Software without restriction, including without limitation the rights
+  // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  // copies of the Software, and to permit persons to whom the Software is
+  // furnished to do so, subject to the following conditions:
+  //
+  // The above copyright notice and this permission notice shall be included in all
+  // copies or substantial portions of the Software.
+  //
+  // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  // SOFTWARE.
+  const WEATHER_ICONS = {
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    "moon": '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+    "cloud-sun": '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"/>',
+    "cloud": '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/>',
+    "cloud-fog": '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/>',
+    "cloud-drizzle": '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/>',
+    "cloud-rain": '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+    "cloud-sun-rain": '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M3 20a5 5 0 1 1 8.9-4H13a3 3 0 0 1 2 5.24"/><path d="M11 20v2"/><path d="M7 19v2"/>',
+    "cloud-hail": '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v2"/><path d="M8 14v2"/><path d="M16 20h.01"/><path d="M8 20h.01"/><path d="M12 16v2"/><path d="M12 22h.01"/>',
+    "cloud-snow": '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/>',
+    "snowflake": '<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
+    "cloud-lightning": '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/>'
+  };
+  const weatherIconSvg = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${WEATHER_ICONS[name] || WEATHER_ICONS["cloud-sun"]}</svg>`;
   const WMO_CODES = [
-    [[2], "Partly cloudy", "⛅"], [[3], "Overcast", "☁️"], [[45, 48], "Fog", "🌫️"],
-    [[51, 53, 55], "Drizzle", "🌦️"], [[56, 57], "Freezing drizzle", "🌨️"],
-    [[61], "Slight rain", "🌧️"], [[63], "Moderate rain", "🌧️"], [[65], "Heavy rain", "🌧️"],
-    [[66, 67], "Freezing rain", "🌨️"], [[71, 73, 75, 77], "Snowfall", "❄️"],
-    [[80, 81, 82], "Rain showers", "🌦️"], [[85, 86], "Snow showers", "🌨️"], [[95, 96, 99], "Thunderstorm", "⛈️"]
+    [[2], "Partly cloudy", "cloud-sun"], [[3], "Overcast", "cloud"], [[45, 48], "Fog", "cloud-fog"],
+    [[51, 53, 55], "Drizzle", "cloud-drizzle"], [[56, 57], "Freezing drizzle", "cloud-hail"],
+    [[61], "Slight rain", "cloud-rain"], [[63], "Moderate rain", "cloud-rain"], [[65], "Heavy rain", "cloud-rain"],
+    [[66, 67], "Freezing rain", "cloud-hail"], [[71, 73, 75, 77], "Snowfall", "snowflake"],
+    [[80, 81, 82], "Rain showers", "cloud-sun-rain"], [[85, 86], "Snow showers", "cloud-snow"], [[95, 96, 99], "Thunderstorm", "cloud-lightning"]
   ];
 
   function mapWmoCode(code, isDay = 1) {
-    if (code === 0) return isDay ? { text: "Clear sky", icon: "☀️" } : { text: "Clear night", icon: "🌙" };
-    if (code === 1) return { text: "Mainly clear", icon: isDay ? "🌤️" : "🌙" };
+    if (code === 0) return isDay ? { text: "Clear sky", icon: "sun" } : { text: "Clear night", icon: "moon" };
+    if (code === 1) return { text: "Mainly clear", icon: isDay ? "cloud-sun" : "moon" };
     const match = WMO_CODES.find(([codes]) => codes.includes(code));
-    return match ? { text: match[1], icon: match[2] } : { text: "Fair", icon: isDay ? "☀️" : "🌙" };
+    return match ? { text: match[1], icon: match[2] } : { text: "Fair", icon: isDay ? "sun" : "moon" };
   }
   function cToF(c) {
     return Math.round((c * 9) / 5 + 32);
@@ -3061,11 +3157,11 @@
   }
   function renderWeatherUI(data, unit = "C") {
     if (!data) return;
-    $("#weather-icon").textContent = data.icon || "⛅";
+    $("#weather-icon").innerHTML = weatherIconSvg(data.icon);
     $("#weather-temp").textContent = formatTemp(data.tempC, unit);
     $("#weather-city").textContent = data.city || "Local";
     $("#weather-widget").title = `${data.city}: ${formatTemp(data.tempC, unit)}, ${data.condition}`;
-    $("#weather-popover-condition").textContent = `${data.icon} ${data.condition}`;
+    $("#weather-popover-condition").innerHTML = weatherIconSvg(data.icon) + escapeHtml(data.condition);
     $("#weather-popover-feels").textContent = `Feels like ${formatTemp(data.feelsLikeC, unit)}`;
     $("#weather-popover-range").textContent = `High ${formatTemp(data.maxC, unit)} · Low ${formatTemp(data.minC, unit)}`;
     $("#weather-popover-humidity").textContent = `Humidity ${data.humidity ?? "--"}%`;
@@ -3108,7 +3204,7 @@
       feelsLikeC: parseFloat(cur.FeelsLikeC),
       humidity: parseInt(cur.humidity, 10),
       condition: cur.weatherDesc?.[0]?.value || "Fair",
-      icon: "⛅",
+      icon: "cloud-sun",
       maxC: parseFloat(w.weather?.[0]?.maxtempC),
       minC: parseFloat(w.weather?.[0]?.mintempC)
     };
@@ -3139,7 +3235,8 @@
     } catch {}
 
     if (cached) renderWeatherUI(cached, unit);
-    if (!forceRefresh && cached?.timestamp && Date.now() - cached.timestamp < WEATHER_CACHE_TTL) return;
+    // Weather saved before 2.24.0 has no icon name, so it is fetched again.
+    if (!forceRefresh && Object.hasOwn(WEATHER_ICONS, cached?.icon) && cached.timestamp && Date.now() - cached.timestamp < WEATHER_CACHE_TTL) return;
     // Offline every request would fail; keep what is shown and try again once back online.
     if (!navigator.onLine) {
       if (!cached) $("#weather-city").textContent = "Offline";

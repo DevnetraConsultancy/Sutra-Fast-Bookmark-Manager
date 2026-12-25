@@ -71,7 +71,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 
 **Launchpad**
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/folder.svg"><img src="docs/icons/light/folder.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Groups** you can drag, reorder, hide and rename<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/folder.svg"><img src="docs/icons/light/folder.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Groups** you can add in place, drag, reorder, hide and rename<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/image.svg"><img src="docs/icons/light/image.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Real site icons**, found automatically, lettered tile as fallback<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/star.svg"><img src="docs/icons/light/star.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Frequent sites** row, counted on this device only<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/clock.svg"><img src="docs/icons/light/clock.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Clock and greeting** with today's date<br>
@@ -154,6 +154,20 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder, the one with `manifest.json` in it.
 4. Open a new tab. Click **+** to add a site, or go to **Settings › Library › Import from Chrome**.
+
+**Verify your download**
+
+| File | SHA-256 |
+| --- | --- |
+| `Sutra-v2.24.0.zip` | `d68e8995fb501cb00ff25ecaf31aa491996b810f61032a2af7705933c09e838f` |
+
+In PowerShell, from the folder you downloaded to:
+
+```powershell
+Get-FileHash .\Sutra-v2.24.0.zip -Algorithm SHA256
+```
+
+The hash it prints should match the one above; capital or small letters make no difference.
 
 > [!TIP]
 > Keep the folder where it is after loading: Chrome runs the extension from it. Works in Chrome 111+, Edge and Brave.

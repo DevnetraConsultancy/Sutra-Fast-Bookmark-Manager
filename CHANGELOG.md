@@ -2,6 +2,16 @@
 
 All notable changes to Sutra. Dates are in YYYY-MM-DD.
 
+## 2.24.0 — 2026-12-26
+**Groups**
+- **Add group** card after the last group. Type a name, press Enter to add it or Esc to cancel.
+- Fixed: a new, empty group disappeared when the tab was reloaded, and adding it again said "Group already exists". Groups you make now stay on screen while empty, in every open tab. Empty groups that had disappeared this way show up again.
+- Names of unused built-in groups, such as Learning, can be used. A name that is taken is explained in the dialog, and what you typed is kept.
+- Importing a backup into an existing library no longer adds back built-in groups that were empty.
+
+**Icons**
+- Weather, refresh and heart symbols are Lucide icons instead of emoji, so they follow the theme.
+
 ## 2.23.0 — 2026-11-26
 **Speed**
 - The last launchpad is painted the instant a tab opens, then refreshed from storage; unchanged tiles are kept, so nothing reloads twice.
