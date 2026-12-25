@@ -10,6 +10,8 @@
 
 <br>
 
+<a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager/releases/latest"><img src="docs/button.svg" alt="Download Sutra" height="48"></a>
+
 [![Release](https://img.shields.io/github/v/release/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager?style=flat-square&color=b9f27c&labelColor=17210d&label=release)](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f9d58?style=flat-square)](LICENSE.txt)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
@@ -23,6 +25,7 @@
 [Features](#features) &nbsp;·&nbsp;
 [Install](#install) &nbsp;·&nbsp;
 [Privacy](#privacy) &nbsp;·&nbsp;
+[FAQ](#faq) &nbsp;·&nbsp;
 [Changelog](CHANGELOG.md)
 
 <br>
@@ -37,26 +40,26 @@
 <tr>
 <td width="33%" valign="top">
 
-### ⚡ Fast
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/zap.svg"><img src="docs/icons/light/zap.svg" width="20" height="20" align="absmiddle" alt=""></picture> Fast
 Opens with your last launchpad already on screen, then refreshes in the background. No frameworks, no build, no waiting.
 
 </td>
 <td width="33%" valign="top">
 
-### 🛡️ Private
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Private
 Your library never leaves your device. No accounts, no analytics, no ads. Every network request is listed [below](#privacy).
 
 </td>
 <td width="33%" valign="top">
 
-### ✨ Beautiful
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/sparkles.svg"><img src="docs/icons/light/sparkles.svg" width="20" height="20" align="absmiddle" alt=""></picture> Beautiful
 Real site icons, wallpapers, light and dark themes, five accents, a clock and a quote to start each tab well.
 
 </td>
 </tr>
 </table>
 
-## A quick tour
+## A Quick Tour
 
 <img src="docs/showcase/tour.jpg" alt="Annotated tour: voice search, instant search, weather, quick actions, clock, groups, site icons and quotes" width="100%">
 
@@ -67,23 +70,25 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 <td width="50%" valign="top">
 
 **Launchpad**
-- 🗂️ **Groups** you can drag, reorder, hide and rename
-- 🖼️ **Real site icons**, found automatically, lettered tile as fallback
-- ⭐ **Frequent sites** row, counted on this device only
-- 🕒 **Clock and greeting** with today's date
-- 💬 **Quotes** from scientists, writers and thinkers
-- ⛅ **Local weather** with feels-like, high, low and humidity
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/folder.svg"><img src="docs/icons/light/folder.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Groups** you can drag, reorder, hide and rename<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/image.svg"><img src="docs/icons/light/image.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Real site icons**, found automatically, lettered tile as fallback<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/star.svg"><img src="docs/icons/light/star.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Frequent sites** row, counted on this device only<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/clock.svg"><img src="docs/icons/light/clock.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Clock and greeting** with today's date<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/quote.svg"><img src="docs/icons/light/quote.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Quotes** from scientists, writers and thinkers<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/cloud-sun.svg"><img src="docs/icons/light/cloud-sun.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Local weather** with feels-like, high, low and humidity
 
 </td>
 <td width="50%" valign="top">
 
 **Speed and control**
-- 🔎 **Instant search** with <kbd>Ctrl</kbd> <kbd>K</kbd>, Enter searches the web
-- 🌐 **Your search engine**: Google, Bing, DuckDuckGo or Brave
-- 🔢 **Number keys** <kbd>1</kbd>–<kbd>9</kbd> open your first nine sites
-- 🎙️ **Voice search**, one tap on the microphone
-- ↗️ **Same tab or new tab**, your choice
-- 🔒 **Drag lock** so nothing moves by accident
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/search.svg"><img src="docs/icons/light/search.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Instant search** with <kbd>Ctrl</kbd> <kbd>K</kbd>, Enter searches the web<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/globe.svg"><img src="docs/icons/light/globe.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Your search engine**: Google, Bing, DuckDuckGo or Brave<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/keyboard.svg"><img src="docs/icons/light/keyboard.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Number keys** <kbd>1</kbd>–<kbd>9</kbd> open your first nine sites<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mic.svg"><img src="docs/icons/light/mic.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Voice search**, one tap on the microphone<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/arrow-up-right.svg"><img src="docs/icons/light/arrow-up-right.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Same tab or new tab**, your choice<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/lock.svg"><img src="docs/icons/light/lock.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Drag lock** so nothing moves by accident
 
 </td>
 </tr>
@@ -91,19 +96,21 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 <td width="50%" valign="top">
 
 **Make it yours**
-- 🎨 Light and dark themes, five accent colours
-- 🧩 **Icons-only** mode and a **compact** density
-- 📐 Fixed number of group columns, or automatic
-- 🌄 Your own wallpapers, or free online photos, rotating on a timer
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/palette.svg"><img src="docs/icons/light/palette.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; Light and dark themes, five accent colours<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/layout-grid.svg"><img src="docs/icons/light/layout-grid.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Icons-only** mode and a **compact** density<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/columns-3.svg"><img src="docs/icons/light/columns-3.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; Fixed number of group columns, or automatic<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/image.svg"><img src="docs/icons/light/image.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; Your own wallpapers, or free online photos, rotating on a timer
 
 </td>
 <td width="50%" valign="top">
 
 **Your library, safe**
-- 📥 **Import from Chrome** without touching Chrome's bookmarks
-- 💾 **Backups**: JSON export plus an automatic folder with 7 daily copies
-- 🧹 **Duplicate cleaner** in one click
-- 📴 Works offline, quietly, without error noise
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Import from Chrome** without touching Chrome's bookmarks<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/hard-drive.svg"><img src="docs/icons/light/hard-drive.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Backups**: JSON export plus an automatic folder with 7 daily copies<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/eraser.svg"><img src="docs/icons/light/eraser.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Duplicate cleaner** in one click<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/wifi-off.svg"><img src="docs/icons/light/wifi-off.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; Works offline, quietly, without error noise
 
 </td>
 </tr>
@@ -127,7 +134,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
   <sub><b>Settings</b> · everything on one calm, compact panel</sub>
 </p>
 
-## Keyboard shortcuts
+## Keyboard Shortcuts
 
 | Keys | Action |
 | --- | --- |
@@ -195,7 +202,7 @@ Full details in the [privacy policy](privacy-policy.html).
 <br>Yes. Everything is in <b>Settings › Launchpad</b>, including how often the quote changes.
 </details>
 
-## For developers
+## For Developers
 
 No build step and no dependencies: plain HTML, CSS and JavaScript.
 
@@ -224,17 +231,83 @@ Clone, then **Load unpacked** the repository folder. See [CONTRIBUTING.md](CONTR
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
       Sutra answers a simple question: why should your own shortcuts be slow to reach?<br><br>
-      📧 <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mail.svg"><img src="docs/icons/light/mail.svg" width="16" height="16" align="absmiddle" alt=""></picture> <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
     </td>
   </tr>
 </table>
+
+### More from Devnetra
+
+<table>
+<tr><th colspan="3" align="left"><br>Browser Extensions</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Kshan"><img src="docs/logos/kshan.png" width="36" height="36" alt="Kshan logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Kshan"><b>Kshan</b></a></td>
+<td width="584">Screenshots of any area or a whole page, in one click</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><img src="docs/logos/smriti.png" width="36" height="36" alt="Smriti logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><b>Smriti</b></a></td>
+<td width="584">A private form filler: one click fills the whole form</td>
+</tr>
+<tr><th colspan="3" align="left"><br>Windows Software</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><img src="docs/logos/ndm.png" width="36" height="36" alt="NDM logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><b>NDM</b></a></td>
+<td width="584">A download manager with parallel connections, video and torrents</td>
+</tr>
+<tr><th colspan="3" align="left"><br>Learning and Exams</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/geography/"><img src="docs/logos/geoonline.png" width="36" height="36" alt="GeoOnline logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/geography/"><b>GeoOnline</b></a></td>
+<td width="584">A map atlas and quiz for UPSC</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/polity"><img src="docs/logos/polity.png" width="36" height="36" alt="Polity Master logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/polity"><b>Polity&nbsp;Master</b></a></td>
+<td width="584">The whole Indian Polity syllabus, in Bengali</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/math"><img src="docs/logos/math.png" width="36" height="36" alt="Math Champion logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/math"><b>Math&nbsp;Champion</b></a></td>
+<td width="584">Quantitative aptitude for SSC, with every step shown</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/reasoning"><img src="docs/logos/reasoning.png" width="36" height="36" alt="Reasoning Master logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/reasoning"><b>Reasoning&nbsp;Master</b></a></td>
+<td width="584">Verbal and non-verbal reasoning, in Bengali</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/static-gk"><img src="docs/logos/sgk.png" width="36" height="36" alt="Static GK logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/static-gk"><b>Static&nbsp;GK</b></a></td>
+<td width="584">Static GK to learn, revise and quiz, in Bengali</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://neeline.vercel.app"><img src="docs/logos/neeline.png" width="36" height="36" alt="NeeLine logo"></a></td>
+<td width="190"><a href="https://neeline.vercel.app"><b>NeeLine</b></a></td>
+<td width="584">All of history on one number line</td>
+</tr>
+<tr><th colspan="3" align="left"><br>Daily Life</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://godwatch-theta.vercel.app"><img src="docs/logos/godwatch.png" width="36" height="36" alt="GodWatch logo"></a></td>
+<td width="190"><a href="https://godwatch-theta.vercel.app"><b>GodWatch</b></a></td>
+<td width="584">A daily habit tracker with streaks and analytics</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://familyvista.vercel.app"><img src="docs/logos/familyvista.png" width="36" height="36" alt="FamilyVista logo"></a></td>
+<td width="190"><a href="https://familyvista.vercel.app"><b>FamilyVista</b></a></td>
+<td width="584">Private family photo albums, shared by email</td>
+</tr>
+</table>
+
+See them all at [devnetra.vercel.app](https://devnetra.vercel.app).
 
 <div align="center">
 
 <br>
 
-If Sutra saves you time, ⭐ the repository and tell a friend who lives in too many tabs.
+If Sutra saves you time, star the repository and tell a friend who lives in too many tabs.
 
-<sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2025-2026 Devnetra Consultancy</sub>
+<sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2025-2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
 
 </div>
