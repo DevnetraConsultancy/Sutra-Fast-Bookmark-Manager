@@ -529,7 +529,7 @@
   function bookmarkMenu(item) {
     return [
       { label: "Edit", run: () => openBookmarkModal(item) },
-      { label: "Move To Group", run: () => promptMoveBookmark(item) },
+      { label: "Move to Group", run: () => promptMoveBookmark(item) },
       { label: "Delete", danger: true, run: () => deleteBookmark(item) }
     ];
   }
@@ -1133,7 +1133,7 @@
     $("#bookmark-form").reset(); $("#form-error").textContent = "";
     $("#bookmark-name").dataset.userEdited = item ? "true" : "";
     $("#edit-id").value = item?.id || "";
-    $("#modal-title").textContent = item ? "Edit Site" : "Add A Site";
+    $("#modal-title").textContent = item ? "Edit Site" : "Add a Site";
     $("#save-bookmark-btn").textContent = item ? "Save Changes" : "Save";
     if (item) {
       $("#bookmark-name").value = item.name; $("#bookmark-url").value = item.url;
@@ -3189,7 +3189,7 @@
     $("#weather-popover-range").textContent = `High ${formatTemp(data.maxC, unit)} · Low ${formatTemp(data.minC, unit)}`;
     $("#weather-popover-humidity").textContent = `Humidity ${data.humidity ?? "--"}%`;
     $("#weather-popover-loc").textContent = `${data.city} (IP location)`;
-    $("#weather-unit-toggle").textContent = unit === "C" ? "Switch To °F" : "Switch To °C";
+    $("#weather-unit-toggle").textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
   }
   async function toggleWeatherUnit() {
     const stored = await storageGet([WEATHER_UNIT_KEY, WEATHER_CACHE_KEY]);

@@ -3,7 +3,7 @@
 All notable changes to Sutra. Dates are in YYYY-MM-DD.
 
 ## 2.24.3 — 2026-12-27
-- Every word in menus, labels and buttons now starts with a capital letter.
+- Words in menus, labels and buttons now start with a capital letter, except small ones such as "of" and "to".
 
 ## 2.24.2 — 2026-12-26
 - Fixed: **Add site** saved text that is not an address, such as "hello world". It now asks for a valid one.

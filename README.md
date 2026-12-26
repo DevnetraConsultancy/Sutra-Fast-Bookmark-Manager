@@ -15,17 +15,17 @@
 [![Release](https://img.shields.io/github/v/release/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager?style=flat-square&color=b9f27c&labelColor=17210d&label=release)](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f9d58?style=flat-square)](LICENSE.txt)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
-[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-4285F4?style=flat-square)](#install)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-0-111?style=flat-square)](#for-developers)
-[![No tracking](https://img.shields.io/badge/tracking-none-7c3aed?style=flat-square)](#privacy)
+[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-4285F4?style=flat-square)](#-install)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-111?style=flat-square)](#-for-developers)
+[![No tracking](https://img.shields.io/badge/tracking-none-7c3aed?style=flat-square)](#-privacy)
 [![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager?style=flat-square&color=c9a24b)](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager/stargazers)
 
 [**Download**](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager/releases/latest) &nbsp;·&nbsp;
-[Tour](#a-quick-tour) &nbsp;·&nbsp;
-[Features](#features) &nbsp;·&nbsp;
-[Install](#install) &nbsp;·&nbsp;
-[Privacy](#privacy) &nbsp;·&nbsp;
-[FAQ](#faq) &nbsp;·&nbsp;
+[Tour](#-a-quick-tour) &nbsp;·&nbsp;
+[Features](#-features) &nbsp;·&nbsp;
+[Install](#-install) &nbsp;·&nbsp;
+[Privacy](#-privacy) &nbsp;·&nbsp;
+[FAQ](#-faq) &nbsp;·&nbsp;
 [Changelog](CHANGELOG.md)
 
 <br>
@@ -47,7 +47,7 @@ Opens with your last launchpad already on screen, then refreshes in the backgrou
 <td width="33%" valign="top">
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Private
-Your library never leaves your device. No accounts, no analytics, no ads. Every network request is listed [below](#privacy).
+Your library never leaves your device. No accounts, no analytics, no ads. Every network request is listed [below](#-privacy).
 
 </td>
 <td width="33%" valign="top">
@@ -59,11 +59,11 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 </tr>
 </table>
 
-## A Quick Tour
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/map.svg"><img src="docs/icons/light/map.svg" width="20" height="20" align="absmiddle" alt=""></picture> A Quick Tour
 
 <img src="docs/showcase/tour.jpg" alt="Annotated tour: voice search, instant search, weather, quick actions, clock, groups, site icons and quotes" width="100%">
 
-## Features
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/list-checks.svg"><img src="docs/icons/light/list-checks.svg" width="20" height="20" align="absmiddle" alt=""></picture> Features
 
 <table>
 <tr>
@@ -116,7 +116,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 </tr>
 </table>
 
-## Gallery
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/images.svg"><img src="docs/icons/light/images.svg" width="20" height="20" align="absmiddle" alt=""></picture> Gallery
 
 <table>
 <tr>
@@ -134,7 +134,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
   <sub><b>Settings</b> · everything on one calm, compact panel</sub>
 </p>
 
-## Keyboard Shortcuts
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/keyboard.svg"><img src="docs/icons/light/keyboard.svg" width="20" height="20" align="absmiddle" alt=""></picture> Keyboard Shortcuts
 
 | Keys | Action |
 | --- | --- |
@@ -146,7 +146,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 | <kbd>Esc</kbd> | Clear the search or close a menu |
 | <kbd>Ctrl</kbd> + click, middle-click | Open a site in a background tab |
 
-## Install
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture> Install
 
 **From a release (recommended)**
 
@@ -172,7 +172,7 @@ The hash it prints should match the one above; capital or small letters make no 
 > [!TIP]
 > Keep the folder where it is after loading: Chrome runs the extension from it. Works in Chrome 111+, Edge and Brave.
 
-## Privacy
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Privacy
 
 | Sutra never… | |
 | --- | --- |
@@ -194,7 +194,7 @@ Sutra is not offline-only, and says exactly what it fetches:
 
 Full details in the [privacy policy](privacy-policy.html).
 
-## FAQ
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/circle-question-mark.svg"><img src="docs/icons/light/circle-question-mark.svg" width="20" height="20" align="absmiddle" alt=""></picture> FAQ
 
 <details>
 <summary><b>Will it change or delete my Chrome bookmarks?</b></summary>
@@ -216,7 +216,7 @@ Full details in the [privacy policy](privacy-policy.html).
 <br>Yes. Everything is in <b>Settings › Launchpad</b>, including how often the quote changes.
 </details>
 
-## For Developers
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/code.svg"><img src="docs/icons/light/code.svg" width="20" height="20" align="absmiddle" alt=""></picture> For Developers
 
 No build step and no dependencies: plain HTML, CSS and JavaScript.
 
@@ -232,7 +232,7 @@ docs/showcase/        README images (demo data, except the hero and tour)
 
 Clone, then **Load unpacked** the repository folder. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
-## About
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/building-2.svg"><img src="docs/icons/light/building-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> About
 
 <table>
   <tr>
@@ -244,13 +244,12 @@ Clone, then **Load unpacked** the repository folder. See [CONTRIBUTING.md](CONTR
     </td>
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
-      Sutra answers a simple question: why should your own shortcuts be slow to reach?<br><br>
-      <a href="https://devnetra.in/connect?product=Sutra"><img src="docs/connect.svg" alt="Connect With Us" height="52"></a>
+      Sutra answers a simple question: why should your own shortcuts be slow to reach?
     </td>
   </tr>
 </table>
 
-### More from Devnetra
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/layout-grid.svg"><img src="docs/icons/light/layout-grid.svg" width="20" height="20" align="absmiddle" alt=""></picture> More from Devnetra
 
 <table>
 <tr><th colspan="3" align="left"><br>Web Apps</th></tr>
@@ -310,6 +309,10 @@ See them all at [devnetra.in/products](https://devnetra.in/products).
 <br>
 
 If Sutra saves you time, star the repository and tell a friend who lives in too many tabs.
+
+<a href="https://devnetra.in/connect?product=Sutra"><img src="docs/connect.svg" alt="Connect with Us" height="52"></a>
+
+<br><br>
 
 <sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2025-2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
 
