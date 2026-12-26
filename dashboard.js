@@ -3,7 +3,6 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const grid = $("#grid-container");
-  const addGroupCard = $("#add-group-card");
   const defaultCategories = ["Work", "Development", "Learning", "Design", "Tools", "Personal", "Finance", "Read later"];
   const BUILT_IN_GROUPS = [...defaultCategories];
   const RESERVED_GROUP = "all bookmarks"; // Legacy filter name; never a real group.
@@ -458,17 +457,24 @@
     if (menu.hidden) return;
     menu.hidden = true;
     menu.innerHTML = "";
+    $("#add-btn").setAttribute("aria-expanded", "false");
     const anchor = menuAnchor;
     menuAnchor = null;
     if (anchor && anchor.isConnected && document.activeElement === document.body) anchor.focus({ preventScroll: true });
   }
+  // Lucide "globe" and "folder-plus".
+  const MENU_ICONS = {
+    site: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+    group: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>'
+  };
   let menuAnchor = null;
   let menuItems = [];
   function openMenu(items, x, y, anchor = null) {
     const menu = $("#menu");
     menuItems = items;
     menuAnchor = anchor;
-    menu.innerHTML = items.map((item, index) => `<button type="button" role="menuitem" data-item="${index}" class="${item.danger ? "danger-action" : ""}">${escapeHtml(item.label)}</button>`).join("");
+    $("#add-btn").setAttribute("aria-expanded", String(anchor === $("#add-btn")));
+    menu.innerHTML = items.map((item, index) => `<button type="button" role="menuitem" data-item="${index}" class="${item.danger ? "danger-action" : ""}">${item.icon || ""}${escapeHtml(item.label)}</button>`).join("");
     menu.hidden = false;
     const rect = menu.getBoundingClientRect();
     menu.style.left = `${Math.max(8, Math.min(x, innerWidth - rect.width - 8))}px`;
@@ -495,6 +501,19 @@
     window.addEventListener("resize", closeMenu);
     window.addEventListener("blur", closeMenu);
     document.addEventListener("scroll", closeMenu, { passive: true });
+  }
+  // The header's plus button: one place to add a site or a group.
+  function toggleAddMenu() {
+    const button = $("#add-btn");
+    if (menuAnchor === button) { closeMenu(); return; }
+    closeMenu();
+    // Focus goes back to the button first, so closing the dialog returns there.
+    const from = run => () => { button.focus({ preventScroll: true }); run(); };
+    const rect = button.getBoundingClientRect();
+    openMenu([
+      { label: "Add site", icon: MENU_ICONS.site, run: from(() => openBookmarkModal()) },
+      { label: "Add group", icon: MENU_ICONS.group, run: from(createCategory) }
+    ], rect.right - 156, rect.bottom + 6, button);
   }
   function bookmarkMenu(item) {
     return [
@@ -710,7 +729,7 @@
     let snap = null;
     try { snap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "null"); } catch {}
     if (!snap || snap.v !== SNAPSHOT_VERSION || typeof snap.grid !== "string") return;
-    setGridHtml(snapshotGridHtml = snap.grid);
+    grid.innerHTML = snapshotGridHtml = snap.grid;
     if (typeof snap.frequent === "string" && snap.frequent) {
       const row = $("#frequent-row");
       row.innerHTML = snapshotFrequentHtml = snap.frequent;
@@ -749,11 +768,6 @@
       return `<section class="${classes.join(" ")}" data-group-name="${safeName}"><div class="collection-heading" draggable="${canDrag}"><h3>${safeName}<span>${items.length}</span></h3><button type="button" class="collection-manage quiet-icon" aria-label="Manage ${safeName}" title="Group options">•••</button></div><div class="bookmark-grid">${items.map(item => tileHtml(item, canDrag)).join("")}<button type="button" class="add-bookmark-tile" aria-label="Add site to ${safeName}" title="Add site to ${safeName}"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tile-name">Add site</span></button></div></section>`;
     }).join("");
   }
-  // "Add group" is a single node that always follows the last group.
-  function setGridHtml(html) {
-    grid.innerHTML = html;
-    grid.append(addGroupCard);
-  }
   function renderGrid() {
     closeMenu();
     clearTileKeyboardFocus();
@@ -765,7 +779,7 @@
     const keep = snapshotGridHtml !== null && html === snapshotGridHtml;
     snapshotGridHtml = null;
     if (keep) dropFailedIcons(grid);
-    else setGridHtml(html);
+    else grid.innerHTML = html;
     applySearch();
     renderFrequent();
     if ($("#settings-modal").open) renderManageCategories();
@@ -2794,9 +2808,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     $("#settings-btn").addEventListener("click", openSettings);
-    $("#add-site-btn").addEventListener("click", () => openBookmarkModal());
-    $("#add-category-btn").addEventListener("click", createCategory);
-    addGroupCard.addEventListener("click", createCategory);
+    $("#add-btn").addEventListener("click", toggleAddMenu);
     $("#theme-btn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyPreferences(); void persist(); });
     $("#search-input").addEventListener("input", applySearch);
 
@@ -2867,7 +2879,7 @@
     $("#settings-modal").addEventListener("click", e => { if (e.target === e.currentTarget) closeModal("settings-modal"); });
 
     document.addEventListener("click", e => {
-      if (!e.target.closest("#menu, .tile-menu, .collection-manage")) closeMenu();
+      if (!e.target.closest("#menu, #add-btn, .tile-menu, .collection-manage")) closeMenu();
       if (!e.target.closest(".weather")) toggleWeatherPopover(false);
     });
 

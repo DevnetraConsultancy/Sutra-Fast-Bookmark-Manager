@@ -2,6 +2,10 @@
 
 All notable changes to Sutra. Dates are in YYYY-MM-DD.
 
+## 2.24.1 — 2026-12-26
+**Adding**
+- The plus button at the top opens a small menu with **Add site** and **Add group**. It replaces the separate folder button and the card after the last group.
+
 ## 2.24.0 — 2026-12-26
 **Groups**
 - **Add group** card after the last group. Type a name, press Enter to add it or Esc to cancel.

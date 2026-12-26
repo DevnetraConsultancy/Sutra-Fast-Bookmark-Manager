@@ -71,7 +71,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 
 **Launchpad**
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/folder.svg"><img src="docs/icons/light/folder.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Groups** you can add in place, drag, reorder, hide and rename<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/folder.svg"><img src="docs/icons/light/folder.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Groups** you can add, drag, reorder, hide and rename<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/image.svg"><img src="docs/icons/light/image.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Real site icons**, found automatically, lettered tile as fallback<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/star.svg"><img src="docs/icons/light/star.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Frequent sites** row, counted on this device only<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/clock.svg"><img src="docs/icons/light/clock.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Clock and greeting** with today's date<br>
@@ -159,12 +159,12 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 
 | File | SHA-256 |
 | --- | --- |
-| `Sutra-v2.24.0.zip` | `d68e8995fb501cb00ff25ecaf31aa491996b810f61032a2af7705933c09e838f` |
+| `Sutra-v2.24.1.zip` | `72d1a1981799252d80c05a464e002de8478eb506bff07d90a2dda9cab7385f50` |
 
 In PowerShell, from the folder you downloaded to:
 
 ```powershell
-Get-FileHash .\Sutra-v2.24.0.zip -Algorithm SHA256
+Get-FileHash .\Sutra-v2.24.1.zip -Algorithm SHA256
 ```
 
 The hash it prints should match the one above; capital or small letters make no difference.
