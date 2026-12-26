@@ -97,6 +97,17 @@
     if (!text) return null;
     return validUrl(/^[a-z][a-z\d+.-]*:/i.test(text) && !/^[^/:]+:\d+(\/|$)/.test(text) ? text : "https://" + text);
   }
+  // The address typed into the site form. Stricter than coerceUrl: Chrome turns the space in
+  // "hello world" into %20 and calls it a host, and a lone word such as "hello" is not a website.
+  // A lone word still works when its scheme or port is typed, as in http://router or nas:5000.
+  function typedUrl(raw) {
+    const url = coerceUrl(raw);
+    if (!url) return null;
+    const { hostname, port } = new URL(url);
+    if (!hostname || hostname.includes("%")) return null;
+    const plain = /[^.]\.[^.]/.test(hostname) || hostname === "localhost" || hostname.startsWith("[");
+    return plain || port || /^\s*https?:\/\//i.test(raw) ? url : null;
+  }
   function showToast(message) {
     const el = $("#toast");
     // A modal dialog sits in the top layer, so the toast must live inside it to stay visible.
@@ -1219,7 +1230,7 @@
     $("#bookmark-modal").addEventListener("cancel", e => { e.preventDefault(); void requestCloseBookmarkModal(); });
     $("#bookmark-form").addEventListener("submit", e => {
       e.preventDefault();
-      const url = coerceUrl($("#bookmark-url").value);
+      const url = typedUrl($("#bookmark-url").value);
       const name = $("#bookmark-name").value.trim();
       const error = $("#form-error");
       if (!url) { error.textContent = "Enter a valid website address."; $("#bookmark-url").focus(); return; }
@@ -3259,7 +3270,9 @@
 
     try {
       const loc = await fetchIpLocation();
-      const weather = loc ? await fetchOpenMeteoWeather(loc) : await fetchWttrWeather();
+      let weather = null;
+      if (loc) weather = await fetchOpenMeteoWeather(loc).catch(err => { noteNetworkIssue("weather from Open-Meteo", err); return null; });
+      if (!weather) weather = await fetchWttrWeather();
       const weatherData = { ...weather, timestamp: Date.now() };
       await storageSet({ [WEATHER_CACHE_KEY]: weatherData });
       renderWeatherUI(weatherData, unit);
