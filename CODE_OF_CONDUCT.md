@@ -21,6 +21,6 @@ We make participation in this project a harassment-free experience for everyone,
 
 ## Enforcement
 
-Report concerns to **devnetraconsultancy@gmail.com**. All reports are reviewed promptly and in confidence. Maintainers may remove, edit or reject contributions, and may ban contributors, for behaviour they consider inappropriate.
+Report concerns to our [private contact form](https://devnetra.in/connect?product=Sutra). All reports are reviewed promptly and in confidence. Maintainers may remove, edit or reject contributions, and may ban contributors, for behaviour they consider inappropriate.
 
 This code is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1.

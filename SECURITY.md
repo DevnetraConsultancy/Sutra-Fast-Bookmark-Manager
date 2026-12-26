@@ -6,7 +6,7 @@ Only the [latest release](https://github.com/DevnetraConsultancy/Sutra-Fast-Book
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue**. Email **devnetraconsultancy@gmail.com** with:
+Please **do not open a public issue**. Use our [private contact form](https://devnetra.in/connect?product=Sutra) and include:
 
 - a description of the problem and its impact,
 - steps to reproduce, and
