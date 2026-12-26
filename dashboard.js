@@ -522,27 +522,27 @@
     const from = run => () => { button.focus({ preventScroll: true }); run(); };
     const rect = button.getBoundingClientRect();
     openMenu([
-      { label: "Add site", icon: MENU_ICONS.site, run: from(() => openBookmarkModal()) },
-      { label: "Add group", icon: MENU_ICONS.group, run: from(createCategory) }
+      { label: "Add Site", icon: MENU_ICONS.site, run: from(() => openBookmarkModal()) },
+      { label: "Add Group", icon: MENU_ICONS.group, run: from(createCategory) }
     ], rect.right - 156, rect.bottom + 6, button);
   }
   function bookmarkMenu(item) {
     return [
       { label: "Edit", run: () => openBookmarkModal(item) },
-      { label: "Move to group", run: () => promptMoveBookmark(item) },
+      { label: "Move To Group", run: () => promptMoveBookmark(item) },
       { label: "Delete", danger: true, run: () => deleteBookmark(item) }
     ];
   }
   function groupMenu(name) {
     return [
-      { label: "Add site", run: () => openBookmarkModal(null, name) },
-      { label: "Rename group", run: () => renameCategory(name) },
-      { label: "Delete group", danger: true, run: () => deleteCategory(name) }
+      { label: "Add Site", run: () => openBookmarkModal(null, name) },
+      { label: "Rename Group", run: () => renameCategory(name) },
+      { label: "Delete Group", danger: true, run: () => deleteCategory(name) }
     ];
   }
   async function promptMoveBookmark(item) {
     if (state.layoutLocked) { showToast("Drag & drop is locked. Unlock it in Settings to move sites."); return; }
-    const target = await ask({ title: `Move “${item.name}” to`, choices: orderedGroupNames(), current: item.category });
+    const target = await ask({ title: `Move “${item.name}” To`, choices: orderedGroupNames(), current: item.category });
     if (target && target !== item.category) moveBookmarkToGroup(item.id, target);
   }
   async function deleteBookmark(item) {
@@ -551,7 +551,7 @@
     revealedGroups.add(item.category);
     renderAll();
     void persist();
-    showToast("Site deleted");
+    showToast("Site Deleted");
   }
 
   // --- Groups and ordering ---
@@ -776,7 +776,7 @@
       const classes = ["launch-collection"];
       if (!items.length) classes.push("is-empty-group");
       if (showAllGroups || revealedGroups.has(name) || state.customCategories.includes(name)) classes.push("is-revealed");
-      return `<section class="${classes.join(" ")}" data-group-name="${safeName}"><div class="collection-heading" draggable="${canDrag}"><h3>${safeName}<span>${items.length}</span></h3><button type="button" class="collection-manage quiet-icon" aria-label="Manage ${safeName}" title="Group options">•••</button></div><div class="bookmark-grid">${items.map(item => tileHtml(item, canDrag)).join("")}<button type="button" class="add-bookmark-tile" aria-label="Add site to ${safeName}" title="Add site to ${safeName}"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tile-name">Add site</span></button></div></section>`;
+      return `<section class="${classes.join(" ")}" data-group-name="${safeName}"><div class="collection-heading" draggable="${canDrag}"><h3>${safeName}<span>${items.length}</span></h3><button type="button" class="collection-manage quiet-icon" aria-label="Manage ${safeName}" title="Group options">•••</button></div><div class="bookmark-grid">${items.map(item => tileHtml(item, canDrag)).join("")}<button type="button" class="add-bookmark-tile" aria-label="Add site to ${safeName}" title="Add site to ${safeName}"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tile-name">Add Site</span></button></div></section>`;
     }).join("");
   }
   function renderGrid() {
@@ -1051,7 +1051,7 @@
     const hiddenSet = new Set(state.hiddenCategories || []);
     const names = orderedGroupNames();
     const hiddenCount = names.filter(name => hiddenSet.has(name)).length;
-    $("#groups-count").textContent = `${names.length} group${names.length === 1 ? "" : "s"}${hiddenCount ? ` · ${hiddenCount} hidden` : ""}`;
+    $("#groups-count").textContent = `${names.length} Group${names.length === 1 ? "" : "s"}${hiddenCount ? ` · ${hiddenCount} hidden` : ""}`;
     box.innerHTML = orderedGroupNames().map(c => `<div class="manage-category-row"><span class="manage-category-name">${escapeHtml(c)}</span><label class="hidden-group-toggle" title="Hide this group and its sites from the launchpad"><input type="checkbox" data-hidden-category="${escapeHtml(c)}" ${hiddenSet.has(c) ? "checked" : ""}>Hide</label><button type="button" data-rename="${escapeHtml(c)}">Rename</button><button type="button" data-delete="${escapeHtml(c)}">Delete</button></div>`).join("");
   }
   async function createCategory() {
@@ -1059,7 +1059,7 @@
     let name = "";
     let problem = "";
     do {
-      name = await ask({ title: "Add group", message: problem, input: name, placeholder: "Group name", okLabel: "Add" });
+      name = await ask({ title: "Add Group", message: problem, input: name, placeholder: "Group Name", okLabel: "Add" });
       if (!name) return;
       problem = groupNameProblem(name);
     } while (problem);
@@ -1075,7 +1075,7 @@
     let clean = name;
     let problem = "";
     do {
-      clean = await ask({ title: "Rename group", message: problem, input: clean, okLabel: "Rename" });
+      clean = await ask({ title: "Rename Group", message: problem, input: clean, okLabel: "Rename" });
       if (!clean || clean === name) return;
       problem = clean.toLowerCase() === name.toLowerCase() ? "" : groupNameProblem(clean);
     } while (problem);
@@ -1091,7 +1091,7 @@
     if (revealedGroups.delete(name)) revealedGroups.add(clean);
     renderAll();
     void persist();
-    showToast("Group renamed");
+    showToast("Group Renamed");
   }
   async function deleteCategory(name) {
     if (!categories.includes(name)) return;
@@ -1117,7 +1117,7 @@
     renderAll();
     if ($("#settings-modal").open) renderHealthAuditUI();
     const saved = await persist();
-    showToast(saved ? "Group deleted" : "Delete could not be saved. Reloading may restore the previous data; export a backup and retry.");
+    showToast(saved ? "Group Deleted" : "Delete could not be saved. Reloading may restore the previous data; export a backup and retry.");
   }
 
   // --- Bookmark form ---
@@ -1133,8 +1133,8 @@
     $("#bookmark-form").reset(); $("#form-error").textContent = "";
     $("#bookmark-name").dataset.userEdited = item ? "true" : "";
     $("#edit-id").value = item?.id || "";
-    $("#modal-title").textContent = item ? "Edit site" : "Add a site";
-    $("#save-bookmark-btn").textContent = item ? "Save changes" : "Save";
+    $("#modal-title").textContent = item ? "Edit Site" : "Add A Site";
+    $("#save-bookmark-btn").textContent = item ? "Save Changes" : "Save";
     if (item) {
       $("#bookmark-name").value = item.name; $("#bookmark-url").value = item.url;
       $("#bookmark-category").value = item.category; $("#bookmark-note").value = item.note || "";
@@ -1146,7 +1146,7 @@
     (item ? $("#bookmark-name") : $("#bookmark-url")).focus();
   }
   async function requestCloseBookmarkModal() {
-    if (bookmarkFormState() !== bookmarkFormBaseline && !await ask({ title: "Discard changes?", okLabel: "Discard", danger: true })) return;
+    if (bookmarkFormState() !== bookmarkFormBaseline && !await ask({ title: "Discard Changes?", okLabel: "Discard", danger: true })) return;
     closeModal("bookmark-modal");
   }
   // Derive a readable default bookmark name from the URL host.
@@ -1176,7 +1176,7 @@
     const existing = findDuplicate(url);
     if (existing) {
       if (category && category !== existing.category && !state.layoutLocked) moveBookmarkToGroup(existing.id, category);
-      else showToast("Already saved");
+      else showToast("Already Saved");
       showDevnetraCredit(4500);
       return true;
     }
@@ -1251,10 +1251,10 @@
 
       if (existing) {
         closeModal("bookmark-modal");
-        showToast("Site updated");
+        showToast("Site Updated");
         return;
       }
-      showToast("Site added");
+      showToast("Site Added");
       // Stay open so several sites can be added in a row.
       const savedCategory = bookmark.category;
       $("#bookmark-form").reset();
@@ -1321,7 +1321,7 @@
   }
   async function importFromChrome() {
     const consent = await ask({
-      title: "Import Chrome bookmarks?",
+      title: "Import Chrome Bookmarks?",
       message: "Sutra reads bookmark titles, URLs and folder names to copy them into your launchpad. Chrome's bookmarks are not changed and nothing is uploaded.",
       okLabel: "Import"
     });
@@ -1714,7 +1714,7 @@
       : !state.bookmarks.length ? `Connected to ${where}. Nothing is saved while the library is empty.`
       : `Saving to ${where}${last ? ` · last saved ${last}` : ""}.`;
     info.classList.toggle("is-warning", backupStatus === "permission" || backupStatus === "error");
-    $("#backup-choose-btn").textContent = backupFolder ? "Change" : "Choose folder";
+    $("#backup-choose-btn").textContent = backupFolder ? "Change" : "Choose Folder";
     $("#backup-allow-btn").hidden = backupStatus !== "permission";
     $("#backup-restore-btn").hidden = !backupFolder || backupStatus === "permission";
     $("#backup-stop-btn").hidden = !backupFolder;
@@ -1772,7 +1772,7 @@
       if (await backupFolder.requestPermission({ mode: "readwrite" }) !== "granted") return;
     } catch { return; }
     backupStatus = "off";
-    if (await writeBackup({ force: true })) showToast("Backups resumed");
+    if (await writeBackup({ force: true })) showToast("Backups Resumed");
     renderBackupSettings();
   }
   async function restoreFromFolder() {
@@ -1784,7 +1784,7 @@
     await importBackup(file);
   }
   async function stopBackupFolder() {
-    if (!await ask({ title: "Stop saving backups?", message: `Files already in “${BACKUP_FOLDER_NAME}” are kept.`, okLabel: "Stop" })) return;
+    if (!await ask({ title: "Stop Saving Backups?", message: `Files already in “${BACKUP_FOLDER_NAME}” are kept.`, okLabel: "Stop" })) return;
     clearTimeout(backupTimer);
     backupFolder = null; backupParent = ""; backupStatus = "off";
     try { await handleStore("readwrite", store => store.delete("backupFolder")); } catch {}
@@ -2376,7 +2376,7 @@
   // --- Clock and greeting ---
   let clockTimer = null;
   function greetingFor(hour) {
-    return hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 22 ? "Good evening" : "Good night";
+    return hour < 5 ? "Good Night" : hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : hour < 22 ? "Good Evening" : "Good Night";
   }
   function renderClock() {
     clearTimeout(clockTimer);
@@ -2480,7 +2480,7 @@
   async function cleanDuplicates() {
     const duplicates = countDuplicates();
     if (!duplicates) return;
-    if (!await ask({ title: `Remove ${duplicates} duplicate${duplicates === 1 ? "" : "s"}?`, message: "The first copy of each link is kept.", okLabel: "Remove", danger: true })) return;
+    if (!await ask({ title: `Remove ${duplicates} Duplicate${duplicates === 1 ? "" : "s"}?`, message: "The first copy of each link is kept.", okLabel: "Remove", danger: true })) return;
 
     const seenUrls = new Set();
     state.bookmarks = state.bookmarks.filter(b => {
@@ -2840,7 +2840,7 @@
     $("#clock-toggle").addEventListener("change", e => { state.showClock = !!e.target.checked; applyPreferences(); void persist(); });
     $("#frequent-toggle").addEventListener("change", e => { state.showFrequent = !!e.target.checked; renderFrequent(); void persist(); });
     $("#frequent-reset").addEventListener("click", async () => {
-      if (!await ask({ title: "Reset frequent sites?", message: "Sutra forgets how often each site was opened. Your sites stay.", okLabel: "Reset" })) return;
+      if (!await ask({ title: "Reset Frequent Sites?", message: "Sutra forgets how often each site was opened. Your sites stay.", okLabel: "Reset" })) return;
       siteUsage = {}; usageJson = "{}";
       storageSet({ [USAGE_KEY]: {} }).catch(err => noteNetworkIssue("usage count", err));
       renderFrequent();
@@ -3158,16 +3158,16 @@
   };
   const weatherIconSvg = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${WEATHER_ICONS[name] || WEATHER_ICONS["cloud-sun"]}</svg>`;
   const WMO_CODES = [
-    [[2], "Partly cloudy", "cloud-sun"], [[3], "Overcast", "cloud"], [[45, 48], "Fog", "cloud-fog"],
-    [[51, 53, 55], "Drizzle", "cloud-drizzle"], [[56, 57], "Freezing drizzle", "cloud-hail"],
-    [[61], "Slight rain", "cloud-rain"], [[63], "Moderate rain", "cloud-rain"], [[65], "Heavy rain", "cloud-rain"],
-    [[66, 67], "Freezing rain", "cloud-hail"], [[71, 73, 75, 77], "Snowfall", "snowflake"],
-    [[80, 81, 82], "Rain showers", "cloud-sun-rain"], [[85, 86], "Snow showers", "cloud-snow"], [[95, 96, 99], "Thunderstorm", "cloud-lightning"]
+    [[2], "Partly Cloudy", "cloud-sun"], [[3], "Overcast", "cloud"], [[45, 48], "Fog", "cloud-fog"],
+    [[51, 53, 55], "Drizzle", "cloud-drizzle"], [[56, 57], "Freezing Drizzle", "cloud-hail"],
+    [[61], "Slight Rain", "cloud-rain"], [[63], "Moderate Rain", "cloud-rain"], [[65], "Heavy Rain", "cloud-rain"],
+    [[66, 67], "Freezing Rain", "cloud-hail"], [[71, 73, 75, 77], "Snowfall", "snowflake"],
+    [[80, 81, 82], "Rain Showers", "cloud-sun-rain"], [[85, 86], "Snow Showers", "cloud-snow"], [[95, 96, 99], "Thunderstorm", "cloud-lightning"]
   ];
 
   function mapWmoCode(code, isDay = 1) {
-    if (code === 0) return isDay ? { text: "Clear sky", icon: "sun" } : { text: "Clear night", icon: "moon" };
-    if (code === 1) return { text: "Mainly clear", icon: isDay ? "cloud-sun" : "moon" };
+    if (code === 0) return isDay ? { text: "Clear Sky", icon: "sun" } : { text: "Clear Night", icon: "moon" };
+    if (code === 1) return { text: "Mainly Clear", icon: isDay ? "cloud-sun" : "moon" };
     const match = WMO_CODES.find(([codes]) => codes.includes(code));
     return match ? { text: match[1], icon: match[2] } : { text: "Fair", icon: isDay ? "sun" : "moon" };
   }
@@ -3185,11 +3185,11 @@
     $("#weather-city").textContent = data.city || "Local";
     $("#weather-widget").title = `${data.city}: ${formatTemp(data.tempC, unit)}, ${data.condition}`;
     $("#weather-popover-condition").innerHTML = weatherIconSvg(data.icon) + escapeHtml(data.condition);
-    $("#weather-popover-feels").textContent = `Feels like ${formatTemp(data.feelsLikeC, unit)}`;
+    $("#weather-popover-feels").textContent = `Feels Like ${formatTemp(data.feelsLikeC, unit)}`;
     $("#weather-popover-range").textContent = `High ${formatTemp(data.maxC, unit)} · Low ${formatTemp(data.minC, unit)}`;
     $("#weather-popover-humidity").textContent = `Humidity ${data.humidity ?? "--"}%`;
     $("#weather-popover-loc").textContent = `${data.city} (IP location)`;
-    $("#weather-unit-toggle").textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
+    $("#weather-unit-toggle").textContent = unit === "C" ? "Switch To °F" : "Switch To °C";
   }
   async function toggleWeatherUnit() {
     const stored = await storageGet([WEATHER_UNIT_KEY, WEATHER_CACHE_KEY]);

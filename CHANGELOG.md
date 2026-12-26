@@ -2,6 +2,9 @@
 
 All notable changes to Sutra. Dates are in YYYY-MM-DD.
 
+## 2.24.3 — 2026-12-27
+- Every word in menus, labels and buttons now starts with a capital letter.
+
 ## 2.24.2 — 2026-12-26
 - Fixed: **Add site** saved text that is not an address, such as "hello world". It now asks for a valid one.
 - Fixed: the weather showed "Unavailable" when Open-Meteo was down. It now uses wttr.in, the second service.
