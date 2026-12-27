@@ -159,12 +159,12 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 
 | File | SHA-256 |
 | --- | --- |
-| `Sutra-v2.24.2.zip` | `10a06739f3433069eab85114ceb003c6b5f4c8e1594741f7ff9715e7e4080f45` |
+| `Sutra-v2.24.4.zip` | `7842e9dc5c8a2fc43f70954707955939754c7b5571e974cea8142ed01c02c016` |
 
 In PowerShell, from the folder you downloaded to:
 
 ```powershell
-Get-FileHash .\Sutra-v2.24.2.zip -Algorithm SHA256
+Get-FileHash .\Sutra-v2.24.4.zip -Algorithm SHA256
 ```
 
 The hash it prints should match the one above; capital or small letters make no difference.
