@@ -2,6 +2,9 @@
 
 All notable changes to Sutra. Dates are in YYYY-MM-DD.
 
+## 2.24.4 — 2026-12-28
+- The bottom of Settings has a small mail icon that opens the contact form on devnetra.in.
+
 ## 2.24.3 — 2026-12-27
 - Words in menus, labels and buttons now start with a capital letter, except small ones such as "of" and "to".
 

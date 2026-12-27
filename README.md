@@ -30,7 +30,7 @@
 
 <br>
 
-<img src="docs/showcase/hero.jpg" alt="Sutra new tab with grouped sites, clock, weather and a quote" width="100%">
+<img src="docs/showcase/hero.jpg" alt="Sutra new tab with grouped sites, clock and weather" width="100%">
 
 </div>
 
@@ -61,7 +61,7 @@ Real site icons, wallpapers, light and dark themes, five accents, a clock and a 
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/map.svg"><img src="docs/icons/light/map.svg" width="20" height="20" align="absmiddle" alt=""></picture> A Quick Tour
 
-<img src="docs/showcase/tour.jpg" alt="Annotated tour: voice search, instant search, weather, quick actions, clock, groups, site icons and quotes" width="100%">
+<img src="docs/showcase/tour.jpg" alt="Annotated tour: voice search, instant search, weather, quick actions, clock, groups, site icons and two themes" width="100%">
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/list-checks.svg"><img src="docs/icons/light/list-checks.svg" width="20" height="20" align="absmiddle" alt=""></picture> Features
 
